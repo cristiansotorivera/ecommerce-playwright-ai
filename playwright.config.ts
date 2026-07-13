@@ -1,15 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 import * as dotenv from 'dotenv';
+import { envConfig } from './src/config/environment.config';
 
 dotenv.config();
-
-const ENV = process.env.TEST_ENV || 'dev';
-
-const baseURLs: Record<string, string> = {
-  dev: process.env.BASE_URL || 'https://example.com',
-  qa: process.env.BASE_URL || 'https://example.com',
-  stage: process.env.BASE_URL || 'https://example.com',
-};
 
 export default defineConfig({
   testDir: './tests',
@@ -24,17 +17,22 @@ export default defineConfig({
 
   forbidOnly: !!process.env.CI,
 
-  retries: process.env.CI ? 2 : 0,
+  retries: process.env.CI ? envConfig.getRetries() : 0,
 
   workers: process.env.CI ? 2 : undefined,
 
   reporter: [
     ['list'],
-    ['html', { open: 'never' }],
+    ['html', { open: 'never', outputFolder: 'playwright-report' }],
+    ['json', { outputFile: 'test-results/results.json' }],
+    ['junit', { outputFile: 'test-results/junit.xml' }],
   ],
 
+  globalSetup: require.resolve('./tests/global.setup'),
+  globalTeardown: require.resolve('./tests/global.teardown'),
+
   use: {
-    baseURL: baseURLs[ENV],
+    baseURL: envConfig.getBaseURL(),
 
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
@@ -42,6 +40,11 @@ export default defineConfig({
 
     actionTimeout: 10 * 1000,
     navigationTimeout: 30 * 1000,
+
+    headless: process.env.HEADLESS !== 'false',
+    viewport: { width: 1920, height: 1080 },
+    ignoreHTTPSErrors: true,
+    acceptDownloads: true,
   },
 
   projects: [
