@@ -31,7 +31,13 @@ This framework solves that by combining:
 ## ✨ Key Features
 
 * Scalable **TypeScript Playwright framework**
-* Page Object Model + Fixtures
+* Page Object Model + Fixtures + Components
+* **Comprehensive Hooks System**:
+  * Test lifecycle hooks
+  * Authentication & session management
+  * Network monitoring & mocking
+  * Browser event capture
+  * Data cleanup & archiving
 * Environment-based configuration (dev / qa / stage)
 * Test tagging strategy (@smoke, @cart, @checkout)
 * Authentication reuse (storage state)
@@ -49,22 +55,26 @@ This framework solves that by combining:
 
 ecommerce-playwright-ai/
 ├── src/
-│   ├── pages/
-│   ├── components/
-│   ├── fixtures/
-│   ├── api/
-│   ├── data/
-│   ├── utils/
-│   └── config/
+│   ├── pages/          # Page Object Models
+│   ├── components/     # Reusable UI components
+│   ├── fixtures/       # Custom test fixtures
+│   ├── api/           # API clients
+│   ├── data/          # Test data
+│   ├── utils/         # Utility functions
+│   ├── hooks/         # 🔥 Test hooks (NEW)
+│   └── config/        # Configuration
 ├── tests/
 │   ├── ui/
-│   └── api/
+│   ├── api/
+│   └── examples/      # Hook usage examples
 ├── mcp/
 │   └── custom-server/
 ├── .github/
 │   ├── workflows/
 │   └── prompts/
 ├── docs/
+│   ├── HOOKS-GUIDE.md  # 🔥 Comprehensive hooks guide
+│   └── ...
 └── README.md
 
 ---
@@ -182,7 +192,11 @@ Copilot is used to:
 
 ## 📚 Documentation
 
-MCP Guide → docs/MCP-USAGE.md
+* **[Hooks Guide](docs/HOOKS-GUIDE.md)** → Comprehensive hooks documentation
+* **[Architecture](docs/ARCHITECTURE.md)** → Framework design patterns
+* **[Getting Started](docs/GETTING-STARTED.md)** → Setup instructions
+* **[Best Practices](docs/BEST-PRACTICES.md)** → Coding standards
+* **[MCP Usage](docs/MCP-USAGE.md)** → AI integration guide
 
 ---
 
