@@ -23,7 +23,7 @@ test.describe('@regression Product Management', () => {
     await expect(firstProductPrice).toBeVisible();
   });
 
-  test('should add multiple products to cart', async ({ productsPage, header, page }) => {
+  test('should add multiple products to cart', async ({ productsPage, header }) => {
     await productsPage.open('/inventory.html');
     await productsPage.verifyLoaded();
 
