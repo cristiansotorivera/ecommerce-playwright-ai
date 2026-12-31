@@ -1,5 +1,6 @@
 import { Logger } from '../src/utils/logger';
-import { DataCleanupHooks } from '../src/hooks';
+// Avoid the hooks barrel here: it registers per-test hooks on import.
+import { DataCleanupHooks } from '../src/hooks/data-cleanup.hooks';
 
 async function globalSetup() {
   Logger.info('Starting global test setup...');
