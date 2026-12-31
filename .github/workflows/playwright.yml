@@ -43,6 +43,8 @@ jobs:
         run: npm run type-check
 
       - name: Run Playwright smoke tests
+        env:
+          HOME: /root
         run: npm run test:smoke
 
       - name: Upload Playwright report
